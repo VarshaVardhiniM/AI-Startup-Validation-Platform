@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary-light: #6366f1;
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+  --color-secondary-light: #a855f7;
+  --color-secondary: #7c3aed;
+  --color-secondary-dark: #6d28d9;
+  --color-accent: #06b6d4;
+  --color-background-light: #f9fafb;
+  --color-background: #ffffff;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --shadow-premium: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+:root {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  @apply bg-background-light text-slate-900 overflow-x-hidden;
+}
+
+@utility btn-primary {
+  @apply px-6 py-2.5 bg-primary text-white rounded-xl font-medium transition-all hover:bg-primary-dark hover:shadow-lg active:scale-95 disabled:opacity-50;
+}
+
+@utility btn-secondary {
+  @apply px-6 py-2.5 bg-white text-primary border border-primary/20 rounded-xl font-medium transition-all hover:bg-primary/5 hover:border-primary active:scale-95;
+}
+
+@utility card {
+  @apply bg-white p-6 rounded-2xl shadow-soft hover:shadow-premium transition-shadow duration-300;
+}
+
+@utility glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
