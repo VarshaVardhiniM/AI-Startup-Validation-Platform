@@ -56,7 +56,7 @@ cd "$SCRIPT_DIR"
 # Wait until backend is up (max 60 s)
 echo -n "   Waiting for backend"
 for i in $(seq 1 60); do
-  if curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/auth/login 2>/dev/null | grep -qE "^[24]"; then
+  if curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/auth/signin 2>/dev/null | grep -qE "^[24]"; then
     echo ""
     log "Backend is UP  ➜  http://localhost:8080"
     break

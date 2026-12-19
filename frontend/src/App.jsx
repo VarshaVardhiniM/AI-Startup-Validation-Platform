@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
@@ -10,6 +10,8 @@ import SubmitIdea from './pages/SubmitIdea';
 import AnalysisResult from './pages/AnalysisResult';
 import AIMentor from './pages/AIMentor';
 import HistoryPage from './pages/HistoryPage';
+import ComparePage from './pages/ComparePage';
+import ProfilePage from './pages/ProfilePage';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -25,17 +27,23 @@ const ProtectedRoute = ({ children }) => {
 
 // Layout Component for authenticated routes
 const AuthenticatedLayout = ({ children, title }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const handleLogout = () => {
     localStorage.removeItem('user');
     window.location.href = '/login';
   };
 
   return (
-    <div className="flex bg-background-light min-h-screen">
-      <Sidebar onLogout={handleLogout} />
-      <div className="flex-1 ml-64 flex flex-col min-w-0">
-        <Navbar pageTitle={title} />
-        <main className="p-8">
+    <div className="flex bg-background-light dark:bg-slate-950 min-h-screen transition-colors duration-200">
+      <Sidebar
+        onLogout={handleLogout}
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+      />
+      <div className="flex-1 md:ml-64 flex flex-col min-w-0">
+        <Navbar pageTitle={title} onMenuClick={() => setMobileMenuOpen(true)} />
+        <main className="p-4 sm:p-8">
           {children}
         </main>
       </div>
@@ -99,6 +107,26 @@ function App() {
             <ProtectedRoute>
               <AuthenticatedLayout title="AI Startup Mentor">
                 <AIMentor />
+              </AuthenticatedLayout>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/compare" 
+          element={
+            <ProtectedRoute>
+              <AuthenticatedLayout title="Compare Ideas">
+                <ComparePage />
+              </AuthenticatedLayout>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/profile" 
+          element={
+            <ProtectedRoute>
+              <AuthenticatedLayout title="Account Settings">
+                <ProfilePage />
               </AuthenticatedLayout>
             </ProtectedRoute>
           } 

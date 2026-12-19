@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authService } from '../services/api';
-import { Rocket, Mail, Lock, User, AlertCircle, ArrowRight } from 'lucide-react';
+import { Lock, User, AlertCircle, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import ThemeToggle from '../components/ThemeToggle';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showForgotHelp, setShowForgotHelp] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -39,32 +41,33 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="min-h-screen grid lg:grid-cols-2 relative">
+      <div className="fixed top-5 right-5 z-50">
+        <ThemeToggle />
+      </div>
       {/* Left side - Form */}
-      <div className="flex items-center justify-center bg-white px-8">
+      <div className="flex items-center justify-center bg-white dark:bg-slate-950 px-8 py-12 transition-colors duration-200">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
           <div className="text-center mb-10">
-            <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white mx-auto mb-6">
-              <Rocket size={24} />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-800">Welcome Back</h2>
-            <p className="text-slate-500 mt-2">Log in to manage your startup ideas.</p>
+            <img src="/logo.png" alt="Idealyze Logo" className="w-16 h-16 object-contain mx-auto mb-4" />
+            <h2 className="text-3xl font-bold text-slate-800 dark:text-white">Welcome Back</h2>
+            <p className="text-slate-500 dark:text-slate-400 mt-2">Log in to manage your startup ideas.</p>
           </div>
 
           {/* Quick Demo Credential Helper */}
-          <div className="mb-6 p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
-            <div className="text-xs text-slate-600">
-              <span className="font-semibold block text-slate-800">Demo Account:</span>
-              <span className="font-mono text-slate-500">admin</span> / <span className="font-mono text-slate-500">admin123</span>
+          <div className="mb-6 p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between">
+            <div className="text-xs text-slate-600 dark:text-slate-300">
+              <span className="font-semibold block text-slate-800 dark:text-slate-100">Demo Account:</span>
+              <span className="font-mono text-slate-500 dark:text-slate-400">admin</span> / <span className="font-mono text-slate-500 dark:text-slate-400">admin123</span>
             </div>
             <button
               type="button"
               onClick={handleFillDemo}
-              className="text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors"
+              className="text-xs font-semibold text-primary dark:text-indigo-300 bg-primary/10 dark:bg-primary/20 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
             >
               Autofill Demo
             </button>
@@ -79,13 +82,13 @@ const Login = () => {
             )}
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2">Username</label>
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Username</label>
               <div className="relative">
                 <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <input 
                   type="text"
                   required
-                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all outline-none"
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white dark:focus:bg-slate-900 transition-all outline-none"
                   placeholder="Enter your username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -95,15 +98,26 @@ const Login = () => {
 
             <div>
               <div className="flex justify-between mb-2">
-                <label className="text-sm font-semibold text-slate-700">Password</label>
-                <a href="#" className="text-xs font-semibold text-primary hover:underline">Forgot password?</a>
+                <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                <button
+                  type="button"
+                  onClick={() => setShowForgotHelp((prev) => !prev)}
+                  className="text-xs font-semibold text-primary dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  Forgot password?
+                </button>
               </div>
+              {showForgotHelp && (
+                <p className="mb-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2">
+                  Password reset emails are not enabled in local mode. Use the Demo Account (<span className="font-mono">admin</span> / <span className="font-mono">admin123</span>) or create a new account via Sign Up.
+                </p>
+              )}
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <input 
                   type="password"
                   required
-                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all outline-none"
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white dark:focus:bg-slate-900 transition-all outline-none"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -113,7 +127,7 @@ const Login = () => {
 
             <button 
               disabled={loading}
-              className="w-full btn-primary py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2"
+              className="w-full btn-primary py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? 'Authenticating...' : (
                 <>
@@ -123,8 +137,8 @@ const Login = () => {
             </button>
           </form>
 
-          <p className="text-center mt-8 text-slate-600">
-            Don't have an account? <Link to="/register" className="text-primary font-bold hover:underline">Sign up for free</Link>
+          <p className="text-center mt-8 text-slate-600 dark:text-slate-400">
+            Don&apos;t have an account? <Link to="/register" className="text-primary dark:text-indigo-400 font-bold hover:underline">Sign up for free</Link>
           </p>
         </motion.div>
       </div>

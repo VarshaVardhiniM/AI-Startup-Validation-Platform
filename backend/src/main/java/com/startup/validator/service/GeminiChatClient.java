@@ -33,8 +33,14 @@ public class GeminiChatClient implements ChatClient {
 
         String messageContent = prompt.getInstructions().get(0).getContent();
 
-        // Array of models to try in order if rate-limited (429) or unavailable (503)
-        List<String> models = List.of("gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash", "gemini-flash-latest");
+        // Array of active models to try in order if rate-limited (429) or unavailable (503)
+        List<String> models = List.of(
+                "gemini-flash-latest",
+                "gemini-flash-lite-latest",
+                "gemini-3.5-flash",
+                "gemini-3-flash-preview",
+                "gemini-3.1-flash-lite-preview"
+        );
 
         Map<String, Object> textPart = Map.of("text", messageContent);
         Map<String, Object> contentPart = Map.of("parts", List.of(textPart));

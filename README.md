@@ -1,21 +1,22 @@
-# 🚀 AI Startup Idea Validation Platform
+# Idealyze — AI Startup Idea Validation Platform
 
-An AI-powered platform that validates startup ideas using Google Gemini AI. Get market analysis, competitor insights, financial projections, and actionable feedback — all in one place.
-
----
-
-## ✨ Features
-
-- 🤖 AI-powered startup idea analysis (Gemini 2.0 Flash)
-- 📊 Market size, competition & feasibility scoring
-- 💰 Revenue model & financial projection suggestions
-- 📄 Downloadable PDF reports
-- 🔐 JWT-based authentication
-- 🗃️ Embedded H2 database (zero setup — no MySQL needed!)
+An AI-powered full-stack platform that validates startup ideas using Google Gemini AI. Get market demand analysis, SWOT insights, competitor intelligence, feasibility scoring, downloadable PDF reports, and an idea-aware AI Startup Mentor — all in one place.
 
 ---
 
-## ⚙️ Prerequisites
+## Features
+
+- AI-powered startup idea analysis via Google Gemini REST API
+- Feasibility scoring (0–100), SWOT breakdown, market demand & competitor analysis
+- Real-time innovation dashboard with industry distribution charts & search/filtering
+- Multi-page vector PDF report export & one-click share link
+- Idea-aware AI Startup Mentor chat with persistent history
+- JWT-based authentication (`24h` HS256 tokens) & BCrypt password hashing
+- Embedded H2 database (zero setup — no MySQL installation required)
+
+---
+
+## Prerequisites
 
 Make sure the following are installed on your machine:
 
@@ -25,26 +26,43 @@ Make sure the following are installed on your machine:
 | Maven | 3.8+ | https://maven.apache.org/ or `brew install maven` |
 | Node.js | 18+ | https://nodejs.org/ |
 
-> **Note:** No database installation needed — the app uses an embedded H2 database that is created automatically.
+> **Note:** No database installation needed — the app uses an embedded H2 database that is created automatically under `backend/data/`.
 
 ---
 
-## 🏃 Quick Start
+## Configuration
+
+1. Copy `.env.example` to `.env` in the project root:
+   ```bash
+   cp .env.example .env
+   ```
+2. Set your Google AI Studio Gemini API key in `.env`:
+   ```properties
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+   `.env` is listed in `.gitignore` and loaded automatically by `backend/src/main/resources/application.properties` via `spring.config.import`.
+
+| Property | Purpose |
+|----------|---------|
+| `GEMINI_API_KEY` / `spring.ai.google.genai.api-key` | Your Google AI Studio Gemini API key |
+| `jwt.secret` | JWT signing secret |
+| `server.port` | Backend port (default: `8080`) |
+| `spring.datasource.url` | H2 embedded DB path |
+
+---
+
+## Quick Start
 
 ### macOS / Linux
 
 ```bash
-# 1. Clone or copy the project folder
-# 2. Open terminal in the project root
 chmod +x start.sh
 ./start.sh
 ```
 
 ### Windows
 
-```
-Double-click  start.bat
-```
+Double-click `start.bat` (auto-detects `mvn` on `PATH` or `C:\tools\apache-maven-3.9.6\bin\mvn.cmd`).
 
 Both servers start automatically. Open your browser at:
 
@@ -53,7 +71,7 @@ Both servers start automatically. Open your browser at:
 
 ---
 
-## 🔑 Default Login
+## Default Login
 
 | Field | Value |
 |-------|-------|
@@ -64,13 +82,13 @@ Both servers start automatically. Open your browser at:
 
 ---
 
-## 🛠️ Manual Setup (step-by-step)
+## Manual Setup (step-by-step)
 
 ### Backend
 
 ```bash
 cd backend
-mvn spring-boot:run
+mvn spring-boot:run --no-transfer-progress
 ```
 
 ### Frontend
@@ -83,60 +101,48 @@ npm run dev
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-startup idea validation platform/
+AI_startup_validation_platform/
 ├── backend/                  # Spring Boot (Java 17, H2, JWT, Spring AI)
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/com/startup/validator/
-│   │       │   ├── controller/     # REST endpoints
-│   │       │   ├── service/        # Business logic + Gemini client
-│   │       │   ├── model/          # JPA entities
-│   │       │   ├── repository/     # Spring Data repos
-│   │       │   ├── security/       # JWT + Spring Security
-│   │       │   └── config/         # DataInitializer, SecurityConfig
-│   │       └── resources/
-│   │           └── application.properties
+│   ├── src/main/java/com/startup/validator/
+│   │   ├── controller/       # AuthController, IdeaController, ChatController
+│   │   ├── service/          # GeminiService, GeminiChatClient
+│   │   ├── model/            # User, Idea, AnalysisResult, ChatMessage
+│   │   ├── repository/       # Spring Data JPA repositories
+│   │   ├── security/         # JWT + Spring Security config & filters
+│   │   └── config/           # DataInitializer
+│   ├── src/main/resources/
+│   │   └── application.properties
 │   └── pom.xml
 │
-├── frontend/                 # React 19 + Vite + Tailwind CSS
+├── frontend/                 # React 19 + Vite + Tailwind CSS v4
+│   ├── public/logo.png       # Idealyze transparent icon & favicon
 │   ├── src/
-│   │   ├── pages/            # Login, Register, Dashboard, etc.
-│   │   ├── components/       # Reusable UI components
-│   │   └── services/         # Axios API calls
+│   │   ├── pages/            # Home, Login, Register, Dashboard, SubmitIdea, AnalysisResult, HistoryPage, AIMentor
+│   │   ├── components/       # Navbar, Sidebar
+│   │   └── services/         # Axios API client + JWT interceptors
 │   ├── package.json
 │   └── vite.config.js
 │
-├── start.sh                  # 🍎 One-click start (macOS/Linux)
-├── start.bat                 # 🪟 One-click start (Windows)
+├── .env.example              # Template for GEMINI_API_KEY
+├── start.sh                  # One-click start (macOS/Linux)
+├── start.bat                 # One-click start (Windows)
+├── AI_Startup_Validation_Platform_Documentation.docx
 └── README.md
 ```
 
 ---
 
-## 🔧 Configuration
+## Gemini API Model Fallback
 
-All configuration lives in `backend/src/main/resources/application.properties`.
+The backend automatically falls back through verified Gemini models if one is rate-limited (`429`) or unavailable (`503`):
 
-| Property | Purpose |
-|----------|---------|
-| `spring.ai.google.genai.api-key` | Your Gemini API key |
-| `jwt.secret` | JWT signing secret |
-| `server.port` | Backend port (default: 8080) |
-| `spring.datasource.url` | H2 embedded DB path |
+1. `gemini-flash-latest` -> 2. `gemini-flash-lite-latest` -> 3. `gemini-3.5-flash` -> 4. `gemini-3-flash-preview` -> 5. `gemini-3.1-flash-lite-preview`
 
 ---
 
-## 🔄 Gemini API Model Fallback
-
-The backend automatically falls back through multiple Gemini models if one is rate-limited:
-
-1. `gemini-2.0-flash` → 2. `gemini-1.5-flash` → 3. `gemini-2.5-flash` → 4. `gemini-flash-latest`
-
----
-
-## 📝 License
+## License
 
 MIT — free to use and modify.

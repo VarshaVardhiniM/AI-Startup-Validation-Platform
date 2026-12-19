@@ -12,7 +12,14 @@ echo.
 
 REM ── Check prerequisites ──────────────────────────────────
 where java  >nul 2>&1 || (echo [ERROR] Java 17+ not found. Download: https://adoptium.net/ && pause && exit /b 1)
-where mvn   >nul 2>&1 || (echo [ERROR] Maven not found. Download: https://maven.apache.org/ && pause && exit /b 1)
+set "MVN_CMD=mvn"
+where mvn >nul 2>&1 || (
+  if exist "C:\tools\apache-maven-3.9.6\bin\mvn.cmd" (
+    set "MVN_CMD=C:\tools\apache-maven-3.9.6\bin\mvn.cmd"
+  ) else (
+    echo [ERROR] Maven not found. Download: https://maven.apache.org/ && pause && exit /b 1
+  )
+)
 where node  >nul 2>&1 || (echo [ERROR] Node.js not found. Download: https://nodejs.org/ && pause && exit /b 1)
 echo [OK] Prerequisites found
 
@@ -30,7 +37,7 @@ echo [OK] Frontend dependencies ready
 
 REM ── Start backend ─────────────────────────────────────────
 echo [*] Starting Spring Boot backend on :8080 ...
-start "Backend" cmd /c "cd backend && mvn spring-boot:run --no-transfer-progress"
+start "Backend" cmd /c "cd backend && %MVN_CMD% spring-boot:run --no-transfer-progress"
 
 REM ── Wait a few seconds for backend ───────────────────────
 echo [*] Waiting for backend to start (15s)...

@@ -2,6 +2,8 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary-light: #6366f1;
   --color-primary: #4f46e5;
@@ -13,8 +15,11 @@
   --color-background-light: #f9fafb;
   --color-background: #ffffff;
   --color-success: #10b981;
+  --color-success-dark: #047857;
   --color-warning: #f59e0b;
+  --color-warning-dark: #b45309;
   --color-error: #ef4444;
+  --color-error-dark: #b91c1c;
   --font-sans: 'Inter', system-ui, sans-serif;
   --shadow-premium: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -25,7 +30,11 @@
 }
 
 body {
-  @apply bg-background-light text-slate-900 overflow-x-hidden;
+  @apply bg-background-light text-slate-900 overflow-x-hidden transition-colors duration-200;
+}
+
+html.dark body {
+  @apply bg-slate-950 text-slate-100;
 }
 
 @utility btn-primary {
@@ -36,12 +45,24 @@ body {
   @apply px-6 py-2.5 bg-white text-primary border border-primary/20 rounded-xl font-medium transition-all hover:bg-primary/5 hover:border-primary active:scale-95;
 }
 
+html.dark .btn-secondary {
+  @apply bg-slate-800 text-indigo-300 border-slate-700 hover:bg-slate-700 hover:border-indigo-400;
+}
+
 @utility card {
   @apply bg-white p-6 rounded-2xl shadow-soft hover:shadow-premium transition-shadow duration-300;
 }
 
+html.dark .card {
+  @apply bg-slate-900 border border-slate-800 text-slate-100;
+}
+
 @utility glass {
   @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
+
+html.dark .glass {
+  @apply bg-slate-900/80 border-slate-800;
 }
 
 /* Custom scrollbar */
@@ -55,6 +76,10 @@ body {
 
 ::-webkit-scrollbar-thumb {
   @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 hover:bg-slate-600;
 }
 
 /* Animations */
